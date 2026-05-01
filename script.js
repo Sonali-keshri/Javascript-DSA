@@ -35,7 +35,7 @@
 //        secLargest = largest;
 //        largest = array[i+1];
 //     }
-        
+
 //     if(secLargest < array[i+1] && array[i+1] < largest){
 //         secLargest = array[i+1]
 //     }
@@ -88,16 +88,43 @@
 // console.log("str", arr)
 
 // best time to buy and sell stock
-let price = [7,6,4,3,1]
-let maxProfit = 0;
-let minPrice = Infinity;
+// let price = [7,6,4,3,1]
+// let maxProfit = 0;
+// let minPrice = Infinity;
 
-for(let i =0; i<price.length; i++){
-    if(price[i] < minPrice){
-        minPrice = price[i]
-    }
-    let profit = price[i] - minPrice;
-    maxProfit = Math.max(maxProfit, profit);
+// for(let i =0; i<price.length; i++){
+//     if(price[i] < minPrice){
+//         minPrice = price[i]
+//     }
+//     let profit = price[i] - minPrice;
+//     maxProfit = Math.max(maxProfit, profit);
+// }
+
+// console.log("Max Profit", maxProfit)
+
+// Rotate the array to the left by 1 steps
+
+let arr = [1, 2, 3, 4, 5]
+let n = arr.length;
+
+// let copy = arr[0];
+
+// for (let i = 0; i < n - 1; i++) {
+//     arr[i] = arr[i + 1];
+// }
+
+// arr[n - 1] = copy;
+
+// console.log("left rotated array", arr)
+
+//  Rotate the array to the right by 1 steps
+
+let lastElement = arr[n - 1];
+
+for (let i = n - 1; i > 0; i--) {
+    arr[i] = arr[i - 1];
 }
 
-console.log("Max Profit", maxProfit)
+arr[0] = lastElement;
+
+console.log("right rotated array", arr)
