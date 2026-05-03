@@ -106,25 +106,52 @@
 
 let arr = [1, 2, 3, 4, 5]
 let n = arr.length;
+let k = 2;
 
-// let copy = arr[0];
+// for (let j = 0; j < k % n; j++) {
+//     let copy = arr[0];
 
-// for (let i = 0; i < n - 1; i++) {
-//     arr[i] = arr[i + 1];
+//     for (let i = 0; i < n - 1; i++) {
+//         arr[i] = arr[i + 1];
+//     }
+//     arr[n - 1] = copy;
 // }
 
-// arr[n - 1] = copy;
 
 // console.log("left rotated array", arr)
 
 //  Rotate the array to the right by 1 steps
 
-let lastElement = arr[n - 1];
+// for (let j = 0; j < k % n; j++) {
+//     let lastElement = arr[n - 1];
 
-for (let i = n - 1; i > 0; i--) {
-    arr[i] = arr[i - 1];
+//     for (let i = n - 1; i > 0; i--) {
+//         arr[i] = arr[i - 1];
+//     }
+
+//     arr[0] = lastElement;
+// }
+
+// console.log("right rotated array", arr)
+
+
+function reverse(i, j) {
+    while (i < j) {
+        let temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+        i++;
+        j--;
+    }
 }
 
-arr[0] = lastElement;
+// reverse(0, k-1)
+// reverse(k, n-1);
+// reverse(0, n-1);
 
-console.log("right rotated array", arr)
+let temp = new Array(n);
+for (let i = 0; i < n; i++) {
+    temp[i] = arr[(i + k) % n];
+}
+console.log("Rotated array by k", temp)
+
