@@ -104,9 +104,9 @@
 
 // Rotate the array to the left by 1 steps
 
-let arr = [1, 2, 3, 4, 5]
-let n = arr.length;
-let k = 2;
+// let arr = [1, 2, 3, 4, 5]
+// let n = arr.length;
+// let k = 2;
 
 // for (let j = 0; j < k % n; j++) {
 //     let copy = arr[0];
@@ -135,23 +135,66 @@ let k = 2;
 // console.log("right rotated array", arr)
 
 
-function reverse(i, j) {
-    while (i < j) {
-        let temp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = temp;
-        i++;
-        j--;
-    }
-}
+// function reverse(i, j) {
+//     while (i < j) {
+//         let temp = arr[i];
+//         arr[i] = arr[j];
+//         arr[j] = temp;
+//         i++;
+//         j--;
+//     }
+// }
 
 // reverse(0, k-1)
 // reverse(k, n-1);
 // reverse(0, n-1);
 
-let temp = new Array(n);
-for (let i = 0; i < n; i++) {
-    temp[i] = arr[(i + k) % n];
-}
-console.log("Rotated array by k", temp)
+// let temp = new Array(n);
+// for (let i = 0; i < n; i++) {
+//     temp[i] = arr[(i + k) % n];
+// }
+// console.log("Rotated array by k", temp)
 
+
+
+
+let arr = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]
+// let set = new Set(arr)
+// console.log("removed duplicates", set)
+
+let j = 1;
+for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === arr[i + 1]) {
+        i++;
+    } else {
+        arr[j] = arr[i + 1];
+        i++;
+        j++;
+    }
+}
+console.log("removed duplicates", arr)
+
+let arr1 = [2, 5, 6]
+let arr2 = [1, 3, 4, 8]
+let mergedArray = []
+
+
+let i = j = k = 0;
+while (i < arr1.length &&  j < arr2.length) {
+    if (arr1[i] < arr2[j]) {
+        mergedArray[k++] = arr1[i++];
+        
+    } else {
+        mergedArray[k++] = arr2[j++]
+        
+    }
+}
+while ( j < arr2.length) {
+    mergedArray[k++] = arr2[j++];
+  
+}
+while (i < arr1.length) {
+    mergedArray[k++] = arr2[i++];
+    
+}
+console.log("Merged Sorted array", mergedArray)
