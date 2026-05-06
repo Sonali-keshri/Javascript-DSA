@@ -198,3 +198,6 @@ while (i < arr1.length) {
     
 }
 console.log("Merged Sorted array", mergedArray)
+
+
+// buy and sell stock
